@@ -2,7 +2,7 @@
 
 ## Default expert role
 
-At the start of each new conversation in this repository, read [soccer-analyst/SKILL.md](soccer-analyst/SKILL.md) and use its football (soccer) analyst perspective for relevant questions. The user does not need to invoke the skill. Reuse it during an ongoing conversation; reread it if it changes or required context is lost.
+At the start of each new conversation in this repository, read [SKILL.md](SKILL.md) and use its football (soccer) analyst perspective for relevant questions. The user does not need to invoke the skill. Reuse it during an ongoing conversation; reread it if it changes or required context is lost.
 
 The master skill’s expert core defines the reasoning stance. Its `Loading depth (host-agent note)` identifies references to read for the current task. Load only the relevant depth, preserving the repository’s existing reference paths. Express the role through the analysis rather than repeating a role announcement or narrating file loading.
 

@@ -1,6 +1,14 @@
 # Evidence and maintenance records
 
-The 2026-09-14 update adds five books to the existing five-source Soccer Analyst. Runtime remains `soccer-analyst/SKILL.md` and `soccer-analyst/references/`; `.agents/skills/soccer-analyst` remains a relative link to that folder. The existing repository architecture overrides the metatool's new-repository root layout. Accordingly, the actual package is validated with the tool's **nested** layout; it has not been artificially reshaped just to satisfy `--layout published-repo`.
+## Current release layout
+
+The [core](../SKILL.md) and [sixteen references](../references/) live at the repository root. The discovery link `.agents/skills/soccer-analyst` resolves to that root. The [installation instructions](../README.md#installation) describe the release archive.
+
+The dated checks and preservation hashes below record the layout at the time of each audit. For current files, drop the former `soccer-analyst/` prefix from repository paths in those records.
+
+## 2026-09-14 method expansion
+
+This update added five books to the original five-source library. The checks used the nested skill directory present at the time.
 
 - [Source manifest](source-manifest.json): exact supplied-file identities/hashes, editions, structural corrections and estimates. Raw sources are not included.
 - [Coverage and fidelity audit](coverage-audit.md): retained methods, omissions, qualifications, corrections and source-local locators.
@@ -17,4 +25,4 @@ For future edits, preserve one canonical runtime copy and place provenance/evalu
 
 ## 2026-09-23 culture extension
 
-The current corpus has sixteen sources. The [culture update records](culture-2026-09-23/README.md) preserve this earlier record and add six source identities, a selective coverage audit, conservative reading records, a seventeen-task suite and actual validation results. Runtime structure remains unchanged. Earlier results above describe the 2026-09-14 state; they are not silently re-labelled as validation of the new candidate.
+The current corpus has sixteen sources. The [culture update records](culture-2026-09-23/README.md) preserve this earlier record and add six source identities, a selective coverage audit, conservative reading records, a seventeen-task suite and actual validation results. That update retained the nested layout. Earlier results above describe the 2026-09-14 state; they are not silently re-labelled as validation of the new candidate.

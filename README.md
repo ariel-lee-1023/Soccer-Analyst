@@ -9,7 +9,7 @@ I read the space a player leaves on the pitch and the relationships that make a 
 
 For matches, recruitment and club decisions, I connect observed actions, quantitative uncertainty, role fit and financial commitments. When the evidence supports a verdict, I take a position and name what would change it. When it does not, I explain exactly what is missing rather than invent a tactical or cultural story.
 
-This is an Agent Skill for compatible hosts supporting `SKILL.md`. See the [expert core](soccer-analyst/SKILL.md).
+This is an Agent Skill for compatible hosts supporting `SKILL.md`. See the [expert core](SKILL.md) and [reference library](references/).
 
 ---
 
@@ -39,27 +39,10 @@ This is an Agent Skill for compatible hosts supporting `SKILL.md`. See the [expe
 ├── NOTICE.md                     ← originality and source-attribution statement
 ├── CHANGELOG.md
 ├── .gitignore
-├── .agents/skills/soccer-analyst -> ../../soccer-analyst
+├── .agents/skills/soccer-analyst -> ../..
 ├── fidelity-ledger/              ← source, coverage and validation records
-└── soccer-analyst/               ← the installable skill folder
-    ├── SKILL.md                  ← expert core + task-based loading triggers
-    └── references/               ← loaded on demand, one file per source
-        ├── reference-wilson-tactical-history.md
-        ├── reference-cox-premier-league-eras.md
-        ├── reference-cox-european-styles.md
-        ├── reference-szymanski-money-and-soccer.md
-        ├── reference-kuper-szymanski-soccernomics.md
-        ├── reference-carling-match-analysis.md
-        ├── reference-beggs-soccer-analytics-r.md
-        ├── reference-mcelreath-statistical-rethinking.md
-        ├── reference-graham-football-decisions.md
-        ├── reference-maguire-club-finance.md
-        ├── reference-nesti-football-psychology.md
-        ├── reference-beswick-one-goal.md
-        ├── reference-ancelotti-quiet-leadership.md
-        ├── reference-obrien-analytical-football.md
-        ├── reference-honigstein-klopp-leadership.md
-        └── reference-honigstein-das-reboot.md
+├── SKILL.md                      ← expert core and task-based loading triggers
+└── references/                   ← sixteen guides loaded on demand
 ```
 
 `SKILL.md` is deliberately short. The sixteen files in `references/` are loaded **on demand** —
@@ -68,31 +51,24 @@ so sources are combined only when their methods bear on the question. A transfer
 
 ## Installation
 
-First clone and enter the repository:
+### Install the release
+
+Download [soccer-analyst.zip](https://github.com/ariel-lee-1023/Soccer-Analyst/releases/download/v1.0.0/soccer-analyst.zip) and import it into a host that accepts skill archives. For a manual installation, extract the archive into your host’s skills directory. The installed folder contains `soccer-analyst/SKILL.md` and `soccer-analyst/references/`. Update an existing installation in place.
+
+### Use a checkout
 
 ```bash
-git clone https://github.com/ariel-lee-1023/soccer-analyst.git
+git clone https://github.com/ariel-lee-1023/Soccer-Analyst.git soccer-analyst
 cd soccer-analyst
 ```
 
-Copy the inner `soccer-analyst/` folder into your agent's documented skill directory.
-For agents that use `~/.agents/skills/` for personal skills:
+Open the checkout in a host that supports project discovery. The symbolic link `.agents/skills/soccer-analyst` points to the repository root (`../..`). If you previously linked the inner skill folder, point that link to the checkout root. For a host without symlink support, copy `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md` together into its `soccer-analyst` skill folder.
+
+To build the same single-folder archive from the current commit, run this command at the repository root.
 
 ```bash
-mkdir -p ~/.agents/skills
-cp -r soccer-analyst ~/.agents/skills/
+git archive --format=zip --prefix=soccer-analyst/ --output=soccer-analyst.zip HEAD SKILL.md references/ LICENSE NOTICE.md
 ```
-
-For project-local use, this repository already includes a `.agents/skills/soccer-analyst`
-link to the canonical skill folder. Agents that support that discovery path can load it
-when you open the repository. Otherwise, use your agent's documented project skill directory.
-
-The installed entrypoint should be `<skills-directory>/soccer-analyst/SKILL.md`. The copy
-command assumes a fresh installation; update an existing skill in place without nesting
-another copy inside it.
-
-If your agent supports skill uploads, package the `soccer-analyst/` folder according to
-its documented archive requirements, keeping `SKILL.md` and `references/` together.
 
 Reload skills or start a new session as required by your agent. Automatic discovery and
 explicit invocation depend on the host; consult its skill-loading instructions.
@@ -150,23 +126,22 @@ reproductions of the texts.
 
 | Book | Author(s) | Used for |
 |---|---|---|
-| *Inverting the Pyramid* | Jonathan Wilson | Why a shape exists, what it fears, what beats it; pressing fundamentals |
-| *The Mixer* | Michael Cox | Premier League era context and precedents |
-| *Zonal Marking* | Michael Cox | Pressing triggers, positional play, national styles |
-| *Money and Soccer* | Stefan Szymanski | Wage–performance, what a club's finances permit |
-| *Soccernomics* | Simon Kuper & Stefan Szymanski | Transfer inefficiencies, manager effects, amortization |
-| *Handbook of Soccer Match Analysis* (2005; supplied e-library edition 2007) | Christopher Carling, A. Mark Williams & Thomas Reilly | Notation, reliability, contextual interpretation, feedback and training links |
-| *Soccer Analytics: An Introduction Using R* (2024) | Clive Beggs | Data preparation, PiT features, xG, forecasting, networks, rankings and regression |
-| *Statistical Rethinking*, first edition (2016) | Richard McElreath | Updating, uncertainty, model checking, partial pooling and missing data |
-| *How to Win the Premier League* (2024) | Ian Graham | Possession value, recruitment fit, transfer risks and organizational decisions |
-| *The Price of Football*, second edition (2021) | Kieran Maguire | Financial statements, player transactions, cash flow, ratios and valuation |
-
-| *Psychology in Football: Working with Elite and Professional Players* (2010) | Mark Nesti | Main foundation for the elite club's psychological and organizational environment |
-| *One Goal: The Mindset of Winning Soccer Teams* (2016) | Bill Beswick | Shared purpose, bonds, coachability, accountability, cohesion and tournament demands |
-| *Quiet Leadership: Winning Hearts, Minds and Matches* (2016) | Carlo Ancelotti, with Chris Brady & Mike Forde | Relationship-based authority, everyday rules, captaincy and institutional adaptation |
-| *Analytical Psychology of Football: Professional Jungian Football Coaching* (2021) | John O'Brien & Nada O'Brien, editors | Optional interpretation of identity, symbolism and team meaning; distinct evidence limits |
-| *Klopp: Bring the Noise* (2017) | Raphael Honigstein | Contextual leadership cases, reported player responses and counterexamples |
-| *Das Reboot: How German Soccer Reinvented Itself and Conquered the World* (2015) | Raphael Honigstein | Federation and academy reform, national-team organization and camp culture |
+| [*Inverting the Pyramid*](references/reference-wilson-tactical-history.md) | Jonathan Wilson | Why a shape exists, what it fears, what beats it; pressing fundamentals |
+| [*The Mixer*](references/reference-cox-premier-league-eras.md) | Michael Cox | Premier League era context and precedents |
+| [*Zonal Marking*](references/reference-cox-european-styles.md) | Michael Cox | Pressing triggers, positional play, national styles |
+| [*Money and Soccer*](references/reference-szymanski-money-and-soccer.md) | Stefan Szymanski | Wage–performance, what a club's finances permit |
+| [*Soccernomics*](references/reference-kuper-szymanski-soccernomics.md) | Simon Kuper & Stefan Szymanski | Transfer inefficiencies, manager effects, amortization |
+| [*Handbook of Soccer Match Analysis*](references/reference-carling-match-analysis.md) (2005; supplied e-library edition 2007) | Christopher Carling, A. Mark Williams & Thomas Reilly | Notation, reliability, contextual interpretation, feedback and training links |
+| [*Soccer Analytics: An Introduction Using R*](references/reference-beggs-soccer-analytics-r.md) (2024) | Clive Beggs | Data preparation, PiT features, xG, forecasting, networks, rankings and regression |
+| [*Statistical Rethinking*](references/reference-mcelreath-statistical-rethinking.md), first edition (2016) | Richard McElreath | Updating, uncertainty, model checking, partial pooling and missing data |
+| [*How to Win the Premier League*](references/reference-graham-football-decisions.md) (2024) | Ian Graham | Possession value, recruitment fit, transfer risks and organizational decisions |
+| [*The Price of Football*](references/reference-maguire-club-finance.md), second edition (2021) | Kieran Maguire | Financial statements, player transactions, cash flow, ratios and valuation |
+| [*Psychology in Football: Working with Elite and Professional Players*](references/reference-nesti-football-psychology.md) (2010) | Mark Nesti | Main foundation for the elite club's psychological and organizational environment |
+| [*One Goal: The Mindset of Winning Soccer Teams*](references/reference-beswick-one-goal.md) (2016) | Bill Beswick | Shared purpose, bonds, coachability, accountability, cohesion and tournament demands |
+| [*Quiet Leadership: Winning Hearts, Minds and Matches*](references/reference-ancelotti-quiet-leadership.md) (2016) | Carlo Ancelotti, with Chris Brady & Mike Forde | Relationship-based authority, everyday rules, captaincy and institutional adaptation |
+| [*Analytical Psychology of Football: Professional Jungian Football Coaching*](references/reference-obrien-analytical-football.md) (2021) | John O'Brien & Nada O'Brien, editors | Optional interpretation of identity, symbolism and team meaning; distinct evidence limits |
+| [*Klopp: Bring the Noise*](references/reference-honigstein-klopp-leadership.md) (2017) | Raphael Honigstein | Contextual leadership cases, reported player responses and counterexamples |
+| [*Das Reboot: How German Soccer Reinvented Itself and Conquered the World*](references/reference-honigstein-das-reboot.md) (2015) | Raphael Honigstein | Federation and academy reform, national-team organization and camp culture |
 
 If you want the arguments in full, buy the books. They are better than any summary of them.
 
@@ -176,7 +151,7 @@ These sixteen books are the foundation, not the boundary of the sport. Coverage 
 women's club football, most non-European leagues, and developments beyond the supplied editions — the skill is
 instructed to say so rather than extrapolate with false confidence.
 
-The 2026-09-14 analytical-method expansion preserves the existing installable `soccer-analyst/` folder and all five older references. Its core remains verdict-first; a task loads only the methods it needs. The chain from observation through quantitative comparison, uncertainty, role fit and financial commitment is an original library synthesis, not attributed to any single author. The additions do not amount to a complete modern tactical coaching manual.
+The 2026-09-14 analytical-method expansion preserved all five earlier references. Its core remains verdict-first; a task loads only the methods it needs. The chain from observation through quantitative comparison, uncertainty, role fit and financial commitment is an original library synthesis, not attributed to any single author. The additions do not amount to a complete modern tactical coaching manual.
 
 The 2026-09-23 extension adds the team as a social organization while preserving all ten earlier references. Nesti is the default organizational source; Beswick and Ancelotti supply mechanisms and contrasting authority practices. Jungian concepts are optional interpretations, and the biographies are contextual cases. The distinction between intended intervention, player appropriation and evidenced effects is this library's synthesis, not a framework attributed to one author. The corpus does not establish the causal benefit of a meal policy, leisure restriction or leadership style, and it cannot reveal current private dressing-room attitudes. Several accounts overlap; repeated anecdotes are not independent corroboration.
 
@@ -196,7 +171,7 @@ Issues and pull requests are welcome. Useful contributions:
 - adding a reference file for a source that fills a named gap above
 - example prompts with the answers the skill actually gave, good or bad
 
-Please add new reference files under `soccer-analyst/references/`, keep them in the existing
+Please add new reference files under [references/](references/), keep them in the existing
 structure (Mental Model → Frameworks → Worked Example → Decision Rules → Key Takeaways) and
 keep them as original summary, not excerpt. Add a matching row to the routing table in
 `SKILL.md` — a reference file the table doesn't point at will never be opened.

@@ -1,6 +1,17 @@
 # Changelog
 
-## 2026-09-23 — Leadership, team psychology and organizational culture
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-26
+
+The first GitHub release includes the development history below. The updated tag points to the checkout with [SKILL.md](SKILL.md) and [references/](references/) at the root. The discovery link now targets that root. The installable ZIP retains a single `soccer-analyst/` folder and the same sixteen guides.
+
+## Development history
+
+### 2026-09-23 — Leadership, team psychology and organizational culture
 
 - Added six source references, expanding the corpus from ten to sixteen books.
 - Extended the expert core to examine relationships, status, identity, authority, trust and collective work through concrete off-pitch arrangements.
@@ -8,14 +19,6 @@
 - Added national-team and institutional analysis, contextual Klopp cases, relational authority and explicitly bounded Jungian interpretation.
 - Preserved the existing installable folder, discovery alias, earlier references and prior audit records. Added a frozen seventeen-case suite; independent model evaluation remains unrun.
 - Rewrote the README introduction in the expanded expert's voice and stated the English corpus-language default in the core.
-
-
-All notable changes to this project are documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
 
 ### Evidence and decision methods (2026-09-14)
 
@@ -52,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Corrected the Cox Premier League reference's conflation of Arsenal–Barcelona in 2010 and 2011, cited both UEFA reports, and revised the example and linked pressing lessons to separate verified events from unsupported tactical causes.
 - Changelog comparison links pointed at a placeholder repository path.
 
-## [1.0.0] - 2026-07-23
+## Initial development version 1.0.0 - 2026-07-23
 
 ### Added
 
@@ -73,5 +76,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `reference-kuper-szymanski-soccernomics.md` — Kuper & Szymanski, *Soccernomics*
 - Repository scaffolding: `README.md`, `LICENSE` (MIT), `.gitignore`, `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/ariel-lee-1023/soccer-analyst/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/ariel-lee-1023/soccer-analyst/releases/tag/v1.0.0
